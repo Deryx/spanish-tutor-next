@@ -151,13 +151,10 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
     };
 
     const handleExitSessionClick = () => {
-        setShowSession(true);
-        setQuestionSet([]);
-        setCurrentQuestion(0);
-        setShowAnswer(false);
-        setShowResults(false);
-        setAnswerText("");
-        setSelectedTense(0);
+        setResults([]);
+        setTotalCorrect(0);
+        setNumberCorrect([]);
+        setUserAnswers([]);
     };
 
     const handleCheckAnswerClick = () => {
@@ -183,10 +180,10 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
             </div>
         ): (
             <div
-                className="flex flex-col justify-center border-l-[3px] border-l-[#FF0000] bg-[#F9E8E2] h-20 text-[1rem] px-2 font-bold mt-6 mb-4"
+                className="flex flex-col justify-center border-l-[3px] border-l-[#FF0000] bg-[#F9E8E2] h-20 text-[1rem] px-2 mt-6 mb-4"
             >
-                <p className="font-bold">Review your matches</p>
-                <p>{ numberCorrect } of { tiles.length } are in the correct position.</p>
+                <p className="font-semibold">Review your matches</p>
+                <p><strong>{ numberCorrect }</strong> of <strong>{ tiles.length }</strong> are in the correct position.</p>
             </div>
         );
 
@@ -267,7 +264,7 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
                             onRightButtonClick={rightButtonMethod}
                         >
                             {
-                                current ? (
+                                current !== undefined ? (
                                     <>
                                         <p
                                             className="text-[#C9362B] text-[0.8rem] font-bold"
@@ -366,10 +363,7 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
                                             </section>
                                         </div>
                                         {showAnswer && (
-                                            <div>
-                                                <div>{answerText}</div>
-                                                    <div className="mt-3"><SpeakButton text={keys.map((key) => correctAnswers[currentQuestion]?.[key] ?? "").filter((form) => form !== "—").join(", ")} label="Listen to the forms" /></div>
-                                                </div>
+                                            <div>{answerText}</div>
                                         )}
 
                                     </>
@@ -383,7 +377,7 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
                         chooseHref="/"
                     >
                         <p className="text-[1rem] text-[#C9362B] font-bold">SESSION COMPLETE</p>
-                        <h3 className="text-[1.6rem] font-bold">{totalCorrect} of {numberQuestions * 5} correct</h3>
+                        <h3 className="text-[1.6rem] font-bold">{totalCorrect} of {questionSet.length * keys.length} correct</h3>
                         <p
                             className="text-gray-400 text-[1rem] mb-4"
                         >
@@ -403,7 +397,7 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
                                             <td className="w-1/2">
                                                 <div className="font-bold text-[1rem]">
                                                     {result.question.map((prompt, promptIndex) => (
-                                                        <div className="mb-4">
+                                                        <div key={`${prompt}-${promptIndex}`} className="mb-4">
                                                             <div className="text-gray-400">Verb</div>
                                                             <div key={`${prompt}-${promptIndex}`}>{prompt}</div>
                                                         </div>
@@ -416,7 +410,7 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
                                                     const isCorrect = userAnswer === answer;
 
                                                     return (
-                                                        <div className="flex flex-col justify-center h-10 text-[0.75rem] md:text-[1rem] lg:text-[1rem] font-bold mt-6 mb-4">
+                                                        <div key={`${answer}-${answerIndex}`} className="flex flex-col justify-center h-10 text-[0.75rem] md:text-[1rem] lg:text-[1rem] font-bold mt-6 mb-4">
                                                             <div className="text-gray-400">{keys[answerIndex]}</div>
                                                             <div
                                                                 key={`${answer}-${answerIndex}`}
