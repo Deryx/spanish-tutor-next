@@ -15,7 +15,7 @@ const SessionCard = ({ children, onPracticeClick, onSessionButtonClick, sessionS
             className="p-4 w-full md:m-auto lg:m-auto md:w-3/5 lg:w-3/5 flex flex-col border-[0.5px] border-gray-300 bg-[#FFFDF7]"
         >
             <h2
-                className="text-[1.5rem] mb-5 font-bold"
+                className="text-[1rem] md:text-[1.5rem] lg:text-[1.5rem] mb-5 font-bold"
             >
                 Set up your session
             </h2>
@@ -24,7 +24,7 @@ const SessionCard = ({ children, onPracticeClick, onSessionButtonClick, sessionS
 
             <div className="mb-4 mt-4">
                 <label
-                    className="text-[1.25rem] font-bold"
+                    className="text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem] font-bold"
                 >
                     Rounds
                 </label>

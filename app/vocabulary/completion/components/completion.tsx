@@ -59,16 +59,18 @@ const Completion = ({ categories, entries }: CompletionProps) => {
     };
 
     const handlePracticeClick = () => {
-        const pool =
-            category === 0
-                ? entries
-                : entries.filter((entry) => entry.categoryId === category);
+        if (numberQuestions > 0) {
+            const pool =
+                category === 0
+                    ? entries
+                    : entries.filter((entry) => entry.categoryId === category);
 
-        const indexes = pickIndicesByReview(pool, numberQuestions);
+            const indexes = pickIndicesByReview(pool, numberQuestions);
 
-        setQuestionSet(indexes.map((i: number) => pool[i]));
-        setCurrentQuestion(0);
-        setShowSession(false);
+            setQuestionSet(indexes.map((i: number) => pool[i]));
+            setCurrentQuestion(0);
+            setShowSession(false);
+        }
     };
 
     const handleExitSessionClick = () => {
@@ -189,7 +191,7 @@ const Completion = ({ categories, entries }: CompletionProps) => {
                                         <>
                                             <h2 style={{ marginBottom: "5px" }}>
                                                 <span
-                                                    className="text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4"
+                                                    className="text-[0.85rem] md:text-[2.5rem] lg:text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4"
                                                 >
                                                         {maskedWord}
                                                 </span>
@@ -203,13 +205,13 @@ const Completion = ({ categories, entries }: CompletionProps) => {
                                                     Hint
                                                 </button>
                                                 ) : <p
-                                                        className="text-[#637789] text-[1.25rem] font-bold mt-4 mb-4"
+                                                        className="text-[#637789] text-[0.85rem] md:text-[1.5rem] lg:text-[1.5rem] font-bold mt-4 mb-4"
                                                     >
                                                         {current.translation}
                                                     </p>
                                             }
                                             <p
-                                                className="text-[#637789] text-[1.25rem] mb-4"
+                                                className="text-[#637789] text-[0.85rem] md:text-[1.5rem] lg:text-[1.5rem] mb-4"
                                             >
                                                 Type the complete Spanish word.
                                             </p>
@@ -219,13 +221,13 @@ const Completion = ({ categories, entries }: CompletionProps) => {
                                                 id="answer"
                                                 name="answer"
                                                 placeholder="Type your answer"
-                                                className="w-full border-[0.5px] border-gray-300 py-2 px-4 mb-4 rounded-[6px] bg-[#FFFAF2] text-[1.25rem]"
+                                                className="w-full border-[0.5px] border-gray-300 py-2 px-4 mb-4 rounded-[6px] bg-[#FFFAF2] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem]"
                                             />
                                             {showAnswer && (
                                                 <div>
-<div>{answerText}</div>
-<div className="mt-3"><SpeakButton text={current.wordText} label="Listen to the word" /></div>
-</div>
+                                                    <div>{answerText}</div>
+                                                    <div className="mt-3"><SpeakButton text={current.wordText} label="Listen to the word" /></div>
+                                                </div>
                                             )}
                                         </>
                                     ) : null

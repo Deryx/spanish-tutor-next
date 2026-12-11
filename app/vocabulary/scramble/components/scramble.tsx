@@ -80,16 +80,18 @@ const Scramble = ({ categories, entries }: ScrambleProps) => {
     };
 
     const handlePracticeClick = () => {
-        const pool =
-            category === 0
-                ? entries
-                : entries.filter((entry) => entry.categoryId === category);
+        if (numberQuestions > 0) {
+            const pool =
+                category === 0
+                    ? entries
+                    : entries.filter((entry) => entry.categoryId === category);
 
-        const indexes = pickIndicesByReview(pool, numberQuestions);
+            const indexes = pickIndicesByReview(pool, numberQuestions);
 
-        setQuestionSet(indexes.map((i: number) => pool[i]));
-        setCurrentQuestion(0);
-        setShowSession(false);
+            setQuestionSet(indexes.map((i: number) => pool[i]));
+            setCurrentQuestion(0);
+            setShowSession(false);
+        }
     };
 
     const handleExitSessionClick = () => {
@@ -207,7 +209,7 @@ const Scramble = ({ categories, entries }: ScrambleProps) => {
                                     <>
                                         <div>
                                             <span
-                                                className="text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4"
+                                                className="text-[0.75rem] md:text-[2.5rem] lg:text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4"
                                             >
                                                 {scrambledWord}
                                             </span>
@@ -216,18 +218,18 @@ const Scramble = ({ categories, entries }: ScrambleProps) => {
                                             !revealHint ? (
                                             <button
                                                 onClick={handleRevealHint}
-                                                className="border-[0.5px] border-gray-300 bg-[#FFF8EB] rounded-[3px] text-[1rem] mt-4 py-2 px-4 text-[#000000] font-bold mb-4"
+                                                className="border-[0.5px] border-gray-300 bg-[#FFF8EB] rounded-[3px] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem] mt-4 py-2 px-4 text-[#000000] font-bold mb-4"
                                             >
                                                 Hint
                                             </button>
                                             ) : <p
-                                                className="text-[#637789] text-[1.5rem] font-bold mt-4 mb-4"
+                                                className="text-[#637789] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem] font-bold mt-4 mb-4"
                                             >
                                                     {current.translation}
                                                 </p>
                                         }
                                         <p
-                                            className="text-[#637789] text-[1.25rem] mb-4"
+                                            className="text-[#637789] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem] mb-4"
                                         >
                                             Type the word with its accents.
                                         </p>
@@ -237,13 +239,13 @@ const Scramble = ({ categories, entries }: ScrambleProps) => {
                                             id="answer"
                                             name="answer"
                                             placeholder="Type your answer"
-                                            className="w-full border-[0.5px] border-gray-300 px-4 py-2 mb-4 rounded-[6px] bg-[#FFFAF2] text-[1.25rem]"
+                                            className="w-full border-[0.5px] border-gray-300 px-4 py-2 mb-4 rounded-[6px] bg-[#FFFAF2] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem]"
                                         />
                                         {showAnswer && (
                                             <div>
-<div>{answerText}</div>
-<div className="mt-3"><SpeakButton text={current.wordText} label="Listen to the word" /></div>
-</div>
+                                                <div>{answerText}</div>
+                                                <div className="mt-3"><SpeakButton text={current.wordText} label="Listen to the word" /></div>
+                                            </div>
                                         )}
                                     </>
                                 ) : null

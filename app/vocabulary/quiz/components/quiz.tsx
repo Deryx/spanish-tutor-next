@@ -70,17 +70,19 @@ const Quiz = ({ categories, entries }: QuizProps) => {
     };
 
     const handlePracticeClick = () => {
-        const pool =
-            category === 0
-                ? entries
-                : entries.filter((entry) => entry.categoryId === category);
+        if (numberQuestions > 0) {
+            const pool =
+                category === 0
+                    ? entries
+                    : entries.filter((entry) => entry.categoryId === category);
 
-        const indexes = pickIndicesByReview(pool, numberQuestions);
+            const indexes = pickIndicesByReview(pool, numberQuestions);
 
-        setQuestionSet(indexes.map((i: number) => pool[i]));
-        setAnswerSet(indexes.map((i: number) => randomAnswers(pool[i].translation, entries)));
-        setCurrentQuestion(0);
-        setShowSession(false);
+            setQuestionSet(indexes.map((i: number) => pool[i]));
+            setAnswerSet(indexes.map((i: number) => randomAnswers(pool[i].translation, entries)));
+            setCurrentQuestion(0);
+            setShowSession(false);
+        }
     };
 
     const handleExitSessionClick = () => {
@@ -189,14 +191,14 @@ const Quiz = ({ categories, entries }: QuizProps) => {
                                 questionSet.length >= numberQuestions && current ? (
                                     <>
                                         <span
-                                            className="text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4"
+                                            className="text-[0.85rem] md:text-[2.5rem] lg:text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4"
                                         >
                                             {current.wordText}
                                         </span>
                                         <SpeakButton text={current.wordText} label="Listen to the word" className="ml-3 align-middle" />
-                                        <p className="text-[1.5rem]">{current.pronunciation}</p>
+                                        <p className="text-[1rem] md:text-[1.5rem] lg:text-[1.5rem]">{current.pronunciation}</p>
                                         <p
-                                            className="text-[#637789] text-[1.25rem] mt-4 mb-6"
+                                            className="text-[#637789] text-[0.85rem] md:text-[1.5rem] lg:text-[1.5rem] mt-4 mb-6"
                                         >
                                             Choose the matching answer.
                                             </p>

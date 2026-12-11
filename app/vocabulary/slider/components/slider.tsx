@@ -102,17 +102,19 @@ const Slider = ({ categories, entries }: SliderProps) => {
     };
 
     const handlePracticeClick = () => {
-        setShowSession(false);
+        if (numberQuestions > 0) {
+            setShowSession(false);
 
-        const createWordSet = (): number[] => {
-            const count = Math.min(numberQuestions, filteredEntries.length);
-            return RandomNumberArrayGenerator(0, filteredEntries.length - 1, count);
-        };
+            const createWordSet = (): number[] => {
+                const count = Math.min(numberQuestions, filteredEntries.length);
+                return RandomNumberArrayGenerator(0, filteredEntries.length - 1, count);
+            };
 
-        const sets = Array.from({ length: numberQuestions }, createWordSet);
+            const sets = Array.from({ length: numberQuestions }, createWordSet);
 
-        setQuestionSet(sets);
-        setUserAnswers(sets[0] ? shuffle(sets[0]) : []);
+            setQuestionSet(sets);
+            setUserAnswers(sets[0] ? shuffle(sets[0]) : []);
+        }
     };
 
     const handleExitSessionClick = () => {
@@ -239,17 +241,17 @@ const Slider = ({ categories, entries }: SliderProps) => {
                                 current ? (
                                     <>
                                         <p
-                                            className="text-[#C9362B] text-[0.8rem] font-bold"
+                                            className="text-[#C9362B] text-[0.625rem] md:text-[0.8rem] lg:text-[0.8rem] font-bold"
                                         >
                                             SPANISH ENGLISH
                                         </p>
                                         <h2
-                                            className="text-[2rem] font-bold mb-2"
+                                            className="text-[1rem] md:text-[2rem] lg:text-[2rem] font-bold mb-2"
                                         >
                                             Arrange the matches
                                         </h2>
                                         <p
-                                            className="text-[1rem] text-[#637789] mb-4"
+                                            className="text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem] text-[#637789] mb-4"
                                         >
                                             Drag the Spanish tiles up or down until each one sits beside its match.
                                         </p>

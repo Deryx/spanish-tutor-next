@@ -140,14 +140,16 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
         });
 
     const handlePracticeClick = async () => {
-        setShowSession(false);
+        if (selectedTense > 0 && numberQuestions > 0) {
+            setShowSession(false);
 
-        const { indices, sets } = await pickConjugationSets(verbs, selectedTense, numberQuestions);
-        const answers = toConjugations(sets);
-        setQuestionSet(indices);
-        setCorrectAnswers(answers);
-        const userAnswers = createUserAnswers(answers);
-        setUserAnswers(userAnswers);
+            const { indices, sets } = await pickConjugationSets(verbs, selectedTense, numberQuestions);
+            const answers = toConjugations(sets);
+            setQuestionSet(indices);
+            setCorrectAnswers(answers);
+            const userAnswers = createUserAnswers(answers);
+            setUserAnswers(userAnswers);
+        }
     };
 
     const handleExitSessionClick = () => {

@@ -48,16 +48,18 @@ const FillIn = ({ categories, entries }: FillInProps) => {
     };
 
     const handlePracticeClick = () => {
-        const pool =
-            category === 0
-                ? entries
-                : entries.filter((entry) => entry.categoryId === category);
+        if (numberQuestions > 0) {
+            const pool =
+                category === 0
+                    ? entries
+                    : entries.filter((entry) => entry.categoryId === category);
 
-        const indexes = pickIndicesByReview(pool, numberQuestions);
+            const indexes = pickIndicesByReview(pool, numberQuestions);
 
-        setQuestionSet(indexes.map((i: number) => pool[i]));
-        setCurrentQuestion(0);
-        setShowSession(false);
+            setQuestionSet(indexes.map((i: number) => pool[i]));
+            setCurrentQuestion(0);
+            setShowSession(false);
+        }
     };
 
     const handleExitSessionClick = () => {
@@ -162,12 +164,12 @@ const FillIn = ({ categories, entries }: FillInProps) => {
                                 questionSet.length >= numberQuestions && current ? (
                                     <>
                                         <span
-                                            className="text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4 mb-4"
+                                            className="Stext-[0.75rem] md:text-[2.5rem] lg:text-[2.5rem] font-bold tracking-[1.5px] bg-[#000000] text-[#FFF8EB] rounded-[6px] py-2 px-4 mb-4"
                                         >
                                             {current.translation}
                                         </span>
                                         <p
-                                            className="text-[#637789] text-[1.25rem] mt-4 mb-4"
+                                            className="text-[#637789] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem] mt-4 mb-4"
                                         >
                                             Enter the Spanish answer
                                         </p>
@@ -177,13 +179,13 @@ const FillIn = ({ categories, entries }: FillInProps) => {
                                             id="answer"
                                             name="answer"
                                             placeholder="Type your answer"
-                                            className="w-full border-[0.5px] border-gray-300 py-2 px-4 mb-4 rounded-[6px] bg-[#FFFAF2] text-[1.25rem]"
+                                            className="w-full border-[0.5px] border-gray-300 py-2 px-4 mb-4 rounded-[6px] bg-[#FFFAF2] text-[0.85rem] md:text-[1.25rem] lg:text-[1.25rem]"
                                         />
                                         {showAnswer && (
                                             <div>
-<div>{answerText}</div>
-<div className="mt-3"><SpeakButton text={current.wordText} label="Listen to the word" /></div>
-</div>
+                                                <div>{answerText}</div>
+                                                <div className="mt-3"><SpeakButton text={current.wordText} label="Listen to the word" /></div>
+                                            </div>
                                         )}
                                     </>
                                 ) : null

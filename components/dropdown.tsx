@@ -35,7 +35,7 @@ const Dropdown = <K extends OptionType>({
 
     return (
         <label
-            className="mb-2 w-full text-[1.1rem] flex flex-col font-semibold text-[#17324D]"
+            className="mb-2 w-full text-[0.85rem] md:text-[1.1rem] lg:text-[1.1rem] flex flex-col text-[#17324D] font-bold"
         >
             {label ? label : null}
             <select

@@ -115,13 +115,15 @@ const Conjugator = ({ tenses, verbs }: ConjugatorProps) => {
     };
 
     const handlePracticeClick = async () => {
-        setShowSession(false);
+        if (selectedTense > 0 && numberQuestions > 0) {
+            setShowSession(false);
 
-        const { indices, sets } = await pickConjugationSets(verbs, selectedTense, numberQuestions);
-        const answers = toConjugations(sets);
-        setQuestionSet(indices);
-        setCorrectAnswers(answers);
-        setUserAnswers(emptyFor(answers[0]));
+            const { indices, sets } = await pickConjugationSets(verbs, selectedTense, numberQuestions);
+            const answers = toConjugations(sets);
+            setQuestionSet(indices);
+            setCorrectAnswers(answers);
+            setUserAnswers(emptyFor(answers[0]));
+        }
     };
 
     const handleExitSessionClick = () => {
