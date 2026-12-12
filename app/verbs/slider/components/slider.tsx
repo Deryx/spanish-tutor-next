@@ -153,6 +153,7 @@ const Slider = ({ tenses, verbs }: SliderProps) => {
     };
 
     const handleExitSessionClick = () => {
+        setShowSession(true);
         setResults([]);
         setTotalCorrect(0);
         setNumberCorrect([]);

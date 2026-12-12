@@ -118,6 +118,7 @@ const Slider = ({ categories, entries }: SliderProps) => {
     };
 
     const handleExitSessionClick = () => {
+        setShowSession(true);
         setResults([]);
         setTotalCorrect(0);
         setNumberCorrect([]);
